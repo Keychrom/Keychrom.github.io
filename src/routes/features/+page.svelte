@@ -150,7 +150,7 @@
 							id: 'chat',
 							eyebrow: 'EXTERNAL CHAT INTEGRATIONS',
 							title: 'Linoa・Fluxer・Zulip と、メッセージ画面でつながる。',
-							desc: 'KNOTIA の3ペイン・メッセージワークスペースから外部チャットを管理。接続方式・できること・制限をプロバイダーごとに明示します。',
+							desc: 'KNOTIA の3ペイン・メッセージワークスペースから外部チャットを管理。未読バッジ・新着通知・送信失敗時の再送に対応し、接続方式・できること・制限をプロバイダーごとに明示します。',
 							items: [
 								{
 									icon: 'message' as const,
@@ -415,7 +415,7 @@
 							id: 'chat',
 							eyebrow: 'EXTERNAL CHAT INTEGRATIONS',
 							title: 'Linoa, Fluxer and Zulip inside the Messages workspace.',
-							desc: 'Manage external chat from KNOTIA’s three-pane workspace, with each provider’s connection method, capabilities and limits stated explicitly.',
+							desc: 'Manage external chat from KNOTIA’s three-pane workspace with unread badges, new-message notifications and send retry, plus each provider’s connection method, capabilities and limits.',
 							items: [
 								{
 									icon: 'message' as const,

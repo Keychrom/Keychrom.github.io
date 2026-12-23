@@ -90,7 +90,7 @@
 					chat: {
 						eyebrow: 'CHAT INTEGRATIONS',
 						title: 'Linoa・Fluxer・Zulip を、KNOTIA のメッセージ画面から。',
-						desc: '3ペインのメッセージワークスペースで、外部チャットのコミュニティ／サーバー／チャンネル／トピックを管理。接続方法と制限も明示します。',
+						desc: '3ペインのメッセージワークスペースで、外部チャットのコミュニティ／サーバー／チャンネル／トピックを管理。最近開いたチャンネルの未読バッジ・新着通知・送信失敗時の再送にも対応します。',
 						items: [
 							{
 								name: 'Linoa',
@@ -286,7 +286,7 @@
 					chat: {
 						eyebrow: 'CHAT INTEGRATIONS',
 						title: 'Linoa, Fluxer and Zulip inside the KNOTIA Messages workspace.',
-						desc: 'Manage external communities, servers, channels and topics from the three-pane chat workspace — with connection methods and limits stated clearly.',
+						desc: 'Manage external communities, servers, channels and topics from the three-pane chat workspace, with unread badges, new-message notifications and send retry for recently opened channels.',
 						items: [
 							{
 								name: 'Linoa',
