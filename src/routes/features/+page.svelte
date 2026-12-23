@@ -196,11 +196,12 @@
 								{
 									icon: 'key' as const,
 									title: 'アイデンティティと鍵',
-									desc: '各プロトコルの ID を証明付きでリンクし、秘密情報は可能な限りクライアント側に置きます。',
+									desc: '各プロトコルの ID を証明付きでリンクし、秘密情報は可能な限りクライアント側に置きます。AT Protocol は Bluesky の OAuth ログインで Identity と PDS セッションを自動作成します。',
 									points: [
 										'ActivityPub: プロフィールチャレンジ検証',
 										'Nostr: 署名 / NIP-05 / NIP-07 / NIP-46',
 										'AT Protocol: did:plc / did:web・独自ドメインハンドル',
+										'AT Protocol: Bluesky OAuth（DPoP + PKCE + PAR）・Identity 自動リンク・PDS セッション',
 										'Concrnt サブキー、Matrix トークンはブラウザー保持'
 									]
 								},
@@ -460,11 +461,12 @@
 								{
 									icon: 'key' as const,
 									title: 'Identity and keys',
-									desc: 'Link protocol identities with proofs and keep secrets on the client wherever possible.',
+									desc: 'Link protocol identities with proofs and keep secrets on the client wherever possible. For AT Protocol, signing in with Bluesky OAuth creates the Identity and PDS session automatically.',
 									points: [
 										'ActivityPub: profile challenge verification',
 										'Nostr: signatures, NIP-05, NIP-07 and NIP-46',
 										'AT Protocol: did:plc / did:web and custom-domain handles',
+										'AT Protocol: Bluesky OAuth (DPoP + PKCE + PAR), auto-linked Identity and PDS session',
 										'Concrnt subkeys and Matrix tokens stay in the browser'
 									]
 								},

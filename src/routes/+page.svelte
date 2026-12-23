@@ -77,7 +77,7 @@
 								icon: 'key' as const,
 								tag: 'Identity Sovereignty',
 								title: '鍵はユーザーの手に',
-								desc: 'Nostr の nsec、Concrnt のサブキー、Matrix のトークン、AT Protocol の PDS セッション。秘密情報をクライアント側に置けます。'
+								desc: 'Nostr の nsec、Concrnt のサブキー、Matrix のトークンはブラウザー側に。AT Protocol は Bluesky OAuth（DPoP + PKCE + PAR）でログインし、Identity と PDS セッションを自動作成します。'
 							},
 							{
 								icon: 'server' as const,
@@ -273,7 +273,7 @@
 								icon: 'key' as const,
 								tag: 'Identity Sovereignty',
 								title: 'Keys stay in your hands',
-								desc: 'Nostr nsec, Concrnt subkeys, Matrix tokens, AT Protocol PDS sessions — secrets can remain client-side instead of being held by the server.'
+								desc: 'Nostr nsec, Concrnt subkeys and Matrix tokens can stay client-side. AT Protocol signs in with Bluesky OAuth (DPoP + PKCE + PAR) and auto-links the Identity and PDS session.'
 							},
 							{
 								icon: 'server' as const,

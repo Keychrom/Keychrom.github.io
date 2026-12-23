@@ -95,16 +95,16 @@ export const protocols: Protocol[] = [
 		statusLabel: { ja: 'PDS 連携', en: 'PDS' },
 		tagline: { ja: 'Bluesky / Blacksky / Self-hosted PDS', en: 'Bluesky / Blacksky / Self-hosted PDS' },
 		description: {
-			ja: 'DID ドキュメントから解決した PDS に標準レコードを書き込みます。Bluesky 専用ではなく、独自ドメインハンドルや自前 PDS にも対応します。',
-			en: 'Writes standard records to the PDS resolved from the account DID document. Not Bluesky-only: custom-domain handles and self-hosted PDS work too.'
+			ja: 'DID ドキュメントから解決した PDS に標準レコードを書き込みます。Bluesky では OAuth（DPoP + PKCE + PAR）でログインでき、Identity リンクと PDS セッション作成は自動。独自ドメインハンドルや自前 PDS にも対応します。',
+			en: 'Writes standard records to the PDS resolved from the account DID document. Bluesky signs in with OAuth (DPoP + PKCE + PAR), auto-linking the Identity and PDS session. Custom-domain handles and self-hosted PDS work too.'
 		},
 		capabilities: {
-			ja: ['did:plc / did:web 解決', '独自ドメインハンドル', 'app.bsky.feed.post', '返信・引用・いいね・リポスト', 'フォロー / 削除', 'ユーザーごとの PDS セッション'],
-			en: ['did:plc / did:web resolution', 'Custom-domain handles', 'app.bsky.feed.post', 'Replies, quotes, likes, reposts', 'Follows / deletes', 'Per-user PDS sessions']
+			ja: ['Bluesky OAuth（DPoP + PKCE + PAR）', 'did:plc / did:web 解決', '独自ドメインハンドル', 'app.bsky.feed.post', '返信・引用・いいね・リポスト', 'フォロー / 削除', 'ユーザーごとの PDS セッション'],
+			en: ['Bluesky OAuth (DPoP + PKCE + PAR)', 'did:plc / did:web resolution', 'Custom-domain handles', 'app.bsky.feed.post', 'Replies, quotes, likes, reposts', 'Follows / deletes', 'Per-user PDS sessions']
 		},
 		limits: {
-			ja: ['テキストは 300 graphemes / 3000 bytes 上限です。', '投稿セッションはサーバーメモリ内のみで、再起動で消えます。', 'OAuth (DPoP/PKCE) は未対応で、app password を利用します。'],
-			en: ['Text is limited to 300 graphemes / 3000 bytes.', 'Sessions live only in server memory and clear on restart.', 'OAuth (DPoP/PKCE) is not implemented; app passwords are used.']
+			ja: ['テキストは 300 graphemes / 3000 bytes 上限です。', 'メディア・投票・引用は未対応です。', 'OAuth は HTTPS の公開インスタンス（または http://localhost）で利用でき、その他の HTTP 環境ではアプリパスワードにフォールバックします。', 'PDS セッションはサーバーメモリ内のみで、再起動後は再ログインが必要です。'],
+			en: ['Text is limited to 300 graphemes / 3000 bytes.', 'Media, polls and quotes are not supported.', 'OAuth works on HTTPS public instances (or http://localhost); other HTTP environments fall back to app passwords.', 'PDS sessions live only in server memory and require signing in again after restart.']
 		},
 		link: 'https://atproto.com/'
 	},

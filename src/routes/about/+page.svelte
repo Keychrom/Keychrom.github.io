@@ -53,7 +53,7 @@
 						{ version: 'v0.4', title: 'Nostr', desc: 'リレープール、NIP-01 / 07 / 10 / 46、クライアント署名、所有証明、自動クロスポスト。' },
 						{ version: 'v0.5', title: 'AT Protocol', desc: 'PDS セッション、レコード投稿、いいね・リポスト・フォロー・削除、DID 検証。' },
 						{ version: 'v0.8', title: 'RSS / Atom & 大規模UI', desc: 'フィード購読、WebSub、PWA、マルチプロトコル UI、Concrnt、Matrix、管理機能を拡充。' },
-						{ version: `v${latestRelease.version}`, title: '現在', desc: 'ライトボックス、絵文字、MFM、Concrnt 選択、タイムライン操作、プラグインサンドボックス、リモート引き継ぎまで。' }
+						{ version: `v${latestRelease.version}`, title: '現在', desc: 'Bluesky OAuth ログイン（AT Protocol）、Linoa・Fluxer・Zulip チャット連携、プラグインサンドボックス、マルチプロトコル UI まで。' }
 					],
 					ossTitle: 'AGPL-3.0 のオープンソース',
 					ossDesc: 'KNOTIA のコードと仕様は公開されています。自分でインスタンスを立て、改変し、コミュニティを運営できます。改変版をネットワークサービスとして提供する場合は、変更したソースを同じ AGPL-3.0 で公開する必要があります。',
@@ -113,7 +113,7 @@
 						{ version: 'v0.4', title: 'Nostr', desc: 'Relay pool, NIP-01 / 07 / 10 / 46, client signing, ownership proofs and automatic crossposting.' },
 						{ version: 'v0.5', title: 'AT Protocol', desc: 'PDS sessions, record publishing, likes, reposts, follows, deletes and DID verification.' },
 						{ version: 'v0.8', title: 'RSS / Atom & major UI', desc: 'Feed subscriptions, WebSub, PWA, multi-protocol UI, Concrnt, Matrix and admin features.' },
-						{ version: `v${latestRelease.version}`, title: 'Today', desc: 'Lightbox, emoji, MFM, Concrnt selector, timeline gestures, plugin sandbox and remote account handover.' }
+						{ version: `v${latestRelease.version}`, title: 'Today', desc: 'Bluesky OAuth login (AT Protocol), Linoa/Fluxer/Zulip chat integrations, plugin sandbox and multi-protocol UI.' }
 					],
 					ossTitle: 'Open source under AGPL-3.0',
 					ossDesc: 'KNOTIA’s code and specifications are public. Run an instance, modify it and operate your own community. If you offer a modified version as a network service, you must publish the modified source under the same AGPL-3.0 license.',
