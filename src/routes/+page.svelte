@@ -87,6 +87,56 @@
 							}
 						]
 					},
+					chat: {
+						eyebrow: 'CHAT INTEGRATIONS',
+						title: 'Linoa・Fluxer・Zulip を、KNOTIA のメッセージ画面から。',
+						desc: '3ペインのメッセージワークスペースで、外部チャットのコミュニティ／サーバー／チャンネル／トピックを管理。接続方法と制限も明示します。',
+						items: [
+							{
+								name: 'Linoa',
+								tag: 'OAuth 2.0 PKCE',
+								desc: 'Linoa アカウントでログインし、コミュニティ・チャンネル・招待・メンバー・メッセージを KNOTIA から管理します。',
+								capabilities: [
+									'コミュニティの作成・編集・削除、参加／退出',
+									'チャンネル管理、招待コードの発行・失効、メンバー一覧',
+									'チャンネルメッセージの閲覧・送信・削除'
+								],
+								limits: [
+									'E2EE の個人 DM は対象外（コミュニティのチャンネルと管理機能のみ）',
+									'Linoa 側で public OAuth クライアントの登録とリダイレクト URI の設定が必要'
+								]
+							},
+							{
+								name: 'Fluxer',
+								tag: 'Bot / ユーザーセッショントークン',
+								desc: 'Discord 互換の Fluxer にトークンで接続し、サーバー（ギルド）とチャンネルを管理します。',
+								capabilities: [
+									'サーバーの一覧・作成・編集・削除、テキストチャンネル管理',
+									'メッセージの閲覧・送信・削除、招待・メンバー管理',
+									'公開サーバーの検索と招待コードによる参加'
+								],
+								limits: [
+									'Fluxer の OAuth スコープ制約によりトークン認証を使用',
+									'サーバー作成・招待参加はユーザーセッショントークンが必要。Bot はサーバー退出とトピック操作に非対応'
+								]
+							},
+							{
+								name: 'Zulip',
+								tag: 'Email + API キー',
+								desc: 'メールアドレスと API キー（HTTP Basic 認証）で Zulip Organization に接続します。',
+								capabilities: [
+									'参加中チャンネル（ストリーム）の一覧・作成・編集・アーカイブ',
+									'トピック一覧と絞り込み、トピックを指定したメッセージ送信',
+									'メッセージの閲覧・削除'
+								],
+								limits: [
+									'Organization の検索・参加・退出・招待・コミュニティ管理は非対応',
+									'利用可能な操作は接続先サーバーのバージョンとユーザー／Bot の権限に依存'
+								]
+							}
+						],
+						note: '接続情報（トークン・API キー）は KNOTIA サーバー側に保存され、画面や API には返しません。接続先 URL は HTTPS 必須（ローカル開発のループバック HTTP のみ許可）。'
+					},
 					arch: {
 						eyebrow: 'ARCHITECTURE',
 						title: 'Protocol agnostic core.\nAdapters at the edge.',
@@ -233,6 +283,56 @@
 							}
 						]
 					},
+					chat: {
+						eyebrow: 'CHAT INTEGRATIONS',
+						title: 'Linoa, Fluxer and Zulip inside the KNOTIA Messages workspace.',
+						desc: 'Manage external communities, servers, channels and topics from the three-pane chat workspace — with connection methods and limits stated clearly.',
+						items: [
+							{
+								name: 'Linoa',
+								tag: 'OAuth 2.0 PKCE',
+								desc: 'Sign in with Linoa and manage communities, channels, invites, members and messages from KNOTIA.',
+								capabilities: [
+									'Create, edit and delete communities; join and leave',
+									'Channel management, invite issue/revoke and member list',
+									'Read, send and delete channel messages'
+								],
+								limits: [
+									'E2EE personal DMs are out of scope (community channels and management only)',
+									'A public Linoa OAuth client and redirect URI must be registered'
+								]
+							},
+							{
+								name: 'Fluxer',
+								tag: 'Bot / user session token',
+								desc: 'Connect to Discord-compatible Fluxer with a token to manage servers (guilds) and channels.',
+								capabilities: [
+									'List, create, edit and delete servers; manage text channels',
+									'Read, send and delete messages; invites and members',
+									'Discover public servers and join by invite code'
+								],
+								limits: [
+									'Token auth is used because Fluxer OAuth scopes are limited',
+									'Server creation and invite joins require a user session token; bots cannot leave servers or use topics'
+								]
+							},
+							{
+								name: 'Zulip',
+								tag: 'Email + API key',
+								desc: 'Connect to a Zulip organization with an email address and API key (HTTP Basic auth).',
+								capabilities: [
+									'List, create, edit and archive subscribed channels (streams)',
+									'Topic list and filtering, plus topic-aware message sending',
+									'Read and delete messages'
+								],
+								limits: [
+									'Organization discovery, join/leave, invites and community management are not supported',
+									'Available actions depend on the server version and the user/bot permissions'
+								]
+							}
+						],
+						note: 'Connection secrets (tokens and API keys) stay on the KNOTIA server and are never returned by the UI or API. Server URLs require HTTPS (loopback HTTP is allowed for local development only).'
+					},
 					arch: {
 						eyebrow: 'ARCHITECTURE',
 						title: 'Protocol agnostic core.\nAdapters at the edge.',
@@ -318,8 +418,8 @@
 	<meta
 		name="description"
 		content={i18n.locale === 'ja'
-			? 'KNOTIA は ActivityPub・Nostr・AT Protocol・Concrnt・Matrix・RSS をつなぐ分散型ソーシャルプラットフォーム。'
-			: 'KNOTIA is a decentralized social platform connecting ActivityPub, Nostr, AT Protocol, Concrnt, Matrix and RSS.'}
+			? 'KNOTIA は ActivityPub・Nostr・AT Protocol・Concrnt・Matrix・RSS に加え、Linoa・Fluxer・Zulip のチャット連携に対応する分散型ソーシャルプラットフォーム。'
+			: 'KNOTIA is a decentralized social platform connecting ActivityPub, Nostr, AT Protocol, Concrnt, Matrix and RSS, plus Linoa, Fluxer and Zulip chat integrations.'}
 	/>
 </svelte:head>
 
@@ -409,6 +509,40 @@
 				<Icon name="arrow-right" size={15} />
 			</a>
 		</div>
+	</div>
+</section>
+
+<section class="section chat-section" id="chat">
+	<div class="container">
+		<SectionHeading eyebrow={copy.chat.eyebrow} title={copy.chat.title} description={copy.chat.desc} />
+		<div class="chat-grid">
+			{#each copy.chat.items as item, i (item.name)}
+				<article class="chat-card" {@attach reveal({ delay: i * 80 })}>
+					<div class="chat-head">
+						<span class="feature-icon"><Icon name="message" size={22} /></span>
+						<div>
+							<h3>{item.name}</h3>
+							<span class="chat-tag">{item.tag}</span>
+						</div>
+					</div>
+					<p class="chat-desc">{item.desc}</p>
+					<ul class="chat-caps">
+						{#each item.capabilities as cap (cap)}
+							<li><Icon name="check" size={13} /><span>{cap}</span></li>
+						{/each}
+					</ul>
+					<div class="chat-limits">
+						<strong>{i18n.locale === 'ja' ? '制限・注意' : 'Limits & notes'}</strong>
+						<ul>
+							{#each item.limits as limit (limit)}
+								<li><Icon name="lock" size={12} /><span>{limit}</span></li>
+							{/each}
+						</ul>
+					</div>
+				</article>
+			{/each}
+		</div>
+		<p class="chat-note"><Icon name="shield" size={14} /><span>{copy.chat.note}</span></p>
 	</div>
 </section>
 
@@ -796,6 +930,124 @@
 		display: flex;
 		justify-content: center;
 		margin-top: 34px;
+	}
+
+	/* ---------- Chat integrations ---------- */
+	.chat-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
+	}
+	.chat-card {
+		display: flex;
+		flex-direction: column;
+		padding: 24px;
+		border-radius: 20px;
+		border: 1px solid var(--border);
+		background: linear-gradient(150deg, color-mix(in srgb, var(--bg-elev) 94%, transparent), color-mix(in srgb, var(--bg-elev-2) 54%, transparent));
+		transition:
+			border-color 0.25s ease,
+			transform 0.25s ease;
+	}
+	.chat-card:hover {
+		border-color: color-mix(in srgb, var(--accent-2) 35%, var(--border));
+		transform: translateY(-3px);
+	}
+	.chat-head {
+		display: flex;
+		align-items: center;
+		gap: 13px;
+		margin-bottom: 15px;
+	}
+	.chat-head .feature-icon {
+		margin: 0;
+		flex: none;
+	}
+	.chat-head h3 {
+		font-size: 17px;
+		letter-spacing: -0.025em;
+	}
+	.chat-tag {
+		display: block;
+		margin-top: 3px;
+		font-family: var(--font-mono);
+		font-size: 10px;
+		color: var(--muted);
+	}
+	.chat-desc {
+		color: var(--muted);
+		font-size: 12.5px;
+		line-height: 1.7;
+		margin-bottom: 14px;
+	}
+	.chat-caps,
+	.chat-limits ul {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 7px;
+	}
+	.chat-caps {
+		padding-top: 13px;
+		border-top: 1px solid var(--border-soft);
+	}
+	.chat-caps li,
+	.chat-limits li {
+		display: flex;
+		align-items: flex-start;
+		gap: 7px;
+		font-size: 11.5px;
+		line-height: 1.55;
+		color: var(--text-soft);
+	}
+	.chat-caps li :global(svg) {
+		color: var(--ok);
+		flex: none;
+		margin-top: 2px;
+	}
+	.chat-limits {
+		margin-top: 14px;
+		padding: 11px 12px;
+		border-radius: 12px;
+		border: 1px solid color-mix(in srgb, #f59e0b 28%, var(--border));
+		background: color-mix(in srgb, #f59e0b 7%, transparent);
+	}
+	.chat-limits strong {
+		display: block;
+		margin-bottom: 7px;
+		font-size: 10.5px;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		color: #fbbf24;
+	}
+	.chat-limits li {
+		color: var(--muted);
+	}
+	.chat-limits li :global(svg) {
+		color: #fbbf24;
+		flex: none;
+		margin-top: 1px;
+	}
+	.chat-note {
+		display: flex;
+		align-items: flex-start;
+		gap: 8px;
+		max-width: 760px;
+		margin: 20px auto 0;
+		font-size: 11.5px;
+		line-height: 1.65;
+		color: var(--muted);
+		text-align: left;
+	}
+	.chat-note :global(svg) {
+		color: var(--ok);
+		flex: none;
+		margin-top: 2px;
+	}
+	@media (max-width: 900px) {
+		.chat-grid {
+			grid-template-columns: 1fr;
+		}
 	}
 
 	/* ---------- Demo ---------- */

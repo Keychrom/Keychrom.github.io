@@ -18,6 +18,7 @@
 						{ id: 'timeline', label: 'タイムライン' },
 						{ id: 'composer', label: '投稿・メディア' },
 						{ id: 'interop', label: '相互運用' },
+						{ id: 'chat', label: 'チャット連携' },
 						{ id: 'identity', label: 'ID・安全' },
 						{ id: 'platform', label: 'プラットフォーム' }
 					],
@@ -146,6 +147,47 @@
 							]
 						},
 						{
+							id: 'chat',
+							eyebrow: 'EXTERNAL CHAT INTEGRATIONS',
+							title: 'Linoa・Fluxer・Zulip と、メッセージ画面でつながる。',
+							desc: 'KNOTIA の3ペイン・メッセージワークスペースから外部チャットを管理。接続方式・できること・制限をプロバイダーごとに明示します。',
+							items: [
+								{
+									icon: 'message' as const,
+									title: 'Linoa 連携',
+									desc: 'OAuth 2.0 PKCE で Linoa にログインし、コミュニティ・チャンネル・招待・メンバー・メッセージを管理します。',
+									points: [
+										'接続: サーバー URL + public OAuth クライアント ID（PKCE・リダイレクト URI 登録）',
+										'コミュニティ作成・編集・削除、参加／退出、チャンネル管理',
+										'招待コードの発行・失効、メンバー一覧、メッセージ送信・削除',
+										'制限: E2EE の個人 DM は対象外。認証情報はサーバー側に保存'
+									]
+								},
+								{
+									icon: 'message' as const,
+									title: 'Fluxer 連携',
+									desc: 'Bot トークンまたはユーザーセッショントークンで Fluxer に接続し、Discord 互換のサーバーを管理します。',
+									points: [
+										'接続: サーバー URL + Bot / ユーザーセッショントークン（/.well-known/fluxer で API 解決）',
+										'サーバー一覧・作成・編集・削除、テキストチャンネル管理、メッセージ・招待・メンバー',
+										'公開サーバーの検索と招待コードによる参加',
+										'制限: OAuth スコープの制約によりトークン認証。サーバー作成・招待参加はユーザートークンが必要。Bot は退出・トピック操作不可'
+									]
+								},
+								{
+									icon: 'message' as const,
+									title: 'Zulip 連携',
+									desc: 'メールアドレスと API キー（HTTP Basic 認証）で Zulip に接続し、ストリームとトピックの会話を扱います。',
+									points: [
+										'接続: サーバー URL + メールアドレス + API キー',
+										'参加中ストリームの一覧・検索・作成・名前／説明の編集・アーカイブ',
+										'トピック一覧・絞り込み、トピック指定送信、メッセージ削除',
+										'制限: Organization の検索・参加・退出・招待・コミュニティ管理は非対応。操作可否はサーバーのバージョンと権限に依存'
+									]
+								}
+							]
+						},
+						{
 							id: 'identity',
 							eyebrow: 'IDENTITY, PRIVACY & SAFETY',
 							title: 'ユーザーが主であり、プライバシーを犠牲にしない。',
@@ -240,6 +282,7 @@
 						{ id: 'timeline', label: 'Timeline' },
 						{ id: 'composer', label: 'Composer & media' },
 						{ id: 'interop', label: 'Interop' },
+						{ id: 'chat', label: 'Chat integrations' },
 						{ id: 'identity', label: 'Identity & safety' },
 						{ id: 'platform', label: 'Platform' }
 					],
@@ -363,6 +406,47 @@
 										'Capability allowlist and requests-per-minute limit',
 										'Circuit breaker after repeated failures',
 										'Hot-swap without restart and sandbox reset'
+									]
+								}
+							]
+						},
+						{
+							id: 'chat',
+							eyebrow: 'EXTERNAL CHAT INTEGRATIONS',
+							title: 'Linoa, Fluxer and Zulip inside the Messages workspace.',
+							desc: 'Manage external chat from KNOTIA’s three-pane workspace, with each provider’s connection method, capabilities and limits stated explicitly.',
+							items: [
+								{
+									icon: 'message' as const,
+									title: 'Linoa integration',
+									desc: 'Sign in to Linoa with OAuth 2.0 PKCE and manage communities, channels, invites, members and messages.',
+									points: [
+										'Connect: server URL + public OAuth client ID (PKCE, redirect URI registration)',
+										'Create, edit and delete communities; join and leave; channel management',
+										'Issue and revoke invites, view members, send and delete messages',
+										'Limits: E2EE personal DMs are out of scope; credentials stay server-side'
+									]
+								},
+								{
+									icon: 'message' as const,
+									title: 'Fluxer integration',
+									desc: 'Connect with a bot token or user session token to manage Discord-compatible servers.',
+									points: [
+										'Connect: server URL + bot / user session token (API resolved via /.well-known/fluxer)',
+										'List, create, edit and delete servers; text channels, messages, invites and members',
+										'Discover public servers and join by invite code',
+										'Limits: token auth is used due to Fluxer OAuth scopes; server creation and invite joins need a user token; bots cannot leave servers or use topics'
+									]
+								},
+								{
+									icon: 'message' as const,
+									title: 'Zulip integration',
+									desc: 'Connect with email and API key (HTTP Basic auth) to work with streams and topic conversations.',
+									points: [
+										'Connect: server URL + email address + API key',
+										'List, search, create, rename/describe and archive subscribed streams',
+										'Topic list and filtering, topic-aware sending and message deletion',
+										'Limits: organization discovery, join/leave, invites and community management are not supported; actions depend on server version and permissions'
 									]
 								}
 							]
