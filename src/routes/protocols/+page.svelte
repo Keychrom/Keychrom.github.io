@@ -6,7 +6,6 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import ProtocolMark from '#lib/components/ProtocolMark.svelte';
 
-	const APP_URL = 'https://knotia.studio-nosa.live';
 
 	type Level = 'full' | 'partial' | 'none';
 
@@ -105,11 +104,7 @@
 		</h1>
 		<p class="lead">{copy.lead}</p>
 		<div class="hero-actions">
-			<a class="btn btn-primary btn-lg" href={APP_URL} target="_blank" rel="noopener noreferrer">
-				{copy.open}
-				<Icon name="arrow-up-right" size={17} />
-			</a>
-			<a class="btn btn-ghost btn-lg" href={resolve('/docs')}>
+			<a class="btn btn-primary btn-lg" href={resolve('/docs')}>
 				<Icon name="book" size={17} />
 				{copy.docs}
 			</a>

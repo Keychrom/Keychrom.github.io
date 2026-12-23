@@ -93,10 +93,6 @@
 		<div class="footer-bottom">
 			<span>© 2026 {copy.rights}</span>
 			<div class="footer-bottom-links">
-				<a href={APP_URL} target="_blank" rel="noopener noreferrer">
-					knotia.studio-nosa.live
-					<Icon name="arrow-up-right" size={13} />
-				</a>
 				<a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
 					<Icon name="github" size={15} />
 					Keychrom/KNOTIA

@@ -4,7 +4,6 @@
 	import { reveal } from '#lib/actions.ts';
 	import Icon from '#lib/components/Icon.svelte';
 
-	const APP_URL = 'https://knotia.studio-nosa.live';
 
 	const copy = $derived(
 		i18n.locale === 'ja'
@@ -469,11 +468,7 @@
 		</h1>
 		<p class="lead">{copy.lead}</p>
 		<div class="hero-actions">
-			<a class="btn btn-primary btn-lg" href={APP_URL} target="_blank" rel="noopener noreferrer">
-				{copy.open}
-				<Icon name="arrow-up-right" size={17} />
-			</a>
-			<a class="btn btn-ghost btn-lg" href={resolve('/self-host')}>
+			<a class="btn btn-primary btn-lg" href={resolve('/self-host')}>
 				<Icon name="server" size={17} />
 				{copy.guide}
 			</a>
@@ -516,17 +511,17 @@
 	<div class="container">
 		<div class="cta-inner" {@attach reveal()}>
 			<div>
-				<h2>{i18n.locale === 'ja' ? '実際に触って確かめる。' : 'Try it for yourself.'}</h2>
+				<h2>{i18n.locale === 'ja' ? '自分のインスタンスで試す。' : 'Try it on your own instance.'}</h2>
 				<p>
 					{i18n.locale === 'ja'
-						? '動作中の KNOTIA インスタンスで、マルチプロトコルのタイムラインと投稿を試せます。'
-						: 'Explore the multi-protocol timeline and composer on the live KNOTIA instance.'}
+						? 'Docker と Compose で自分の KNOTIA を起動し、マルチプロトコルのタイムラインと投稿を試せます。'
+						: 'Launch your own KNOTIA with Docker and Compose, then explore the multi-protocol timeline and composer.'}
 				</p>
 			</div>
 			<div class="cta-actions">
-				<a class="btn btn-primary btn-lg" href={APP_URL} target="_blank" rel="noopener noreferrer">
-					{copy.open}
-					<Icon name="arrow-up-right" size={17} />
+				<a class="btn btn-primary btn-lg" href={resolve('/self-host')}>
+					<Icon name="server" size={17} />
+					{copy.guide}
 				</a>
 				<a class="btn btn-ghost btn-lg" href={resolve('/protocols')}>
 					{i18n.locale === 'ja' ? '対応プロトコル' : 'Supported protocols'}

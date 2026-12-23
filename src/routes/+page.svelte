@@ -12,7 +12,6 @@
 	import ArchitectureFlow from '#lib/components/ArchitectureFlow.svelte';
 	import CodeBlock from '#lib/components/CodeBlock.svelte';
 
-	const APP_URL = 'https://knotia.studio-nosa.live';
 	const GITHUB_URL = 'https://github.com/Keychrom/KNOTIA';
 
 	const copy = $derived(
@@ -338,15 +337,11 @@
 			</h1>
 			<p class="hero-lead">{copy.hero.lead}</p>
 			<div class="hero-actions">
-				<a class="btn btn-primary btn-lg" href={APP_URL} target="_blank" rel="noopener noreferrer">
-					{copy.hero.open}
-					<Icon name="arrow-up-right" size={17} />
-				</a>
-				<a class="btn btn-ghost btn-lg" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+				<a class="btn btn-primary btn-lg" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
 					<Icon name="github" size={17} />
 					{copy.hero.github}
 				</a>
-				<a class="btn btn-soft btn-lg" href="#features">
+				<a class="btn btn-ghost btn-lg" href="#features">
 					{copy.hero.explore}
 					<Icon name="arrow-right" size={16} />
 				</a>

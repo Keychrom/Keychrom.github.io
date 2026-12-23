@@ -9,7 +9,6 @@
 	import Logo from './Logo.svelte';
 	import Icon from './Icon.svelte';
 
-	const APP_URL = 'https://knotia.studio-nosa.live';
 	const GITHUB_URL = 'https://github.com/Keychrom/KNOTIA';
 
 	let open = $state(false);
@@ -101,10 +100,6 @@
 			>
 				<Icon name="github" size={18} />
 			</a>
-			<a class="btn btn-primary btn-sm header-cta" href={APP_URL} target="_blank" rel="noopener noreferrer">
-				<span>{i18n.locale === 'ja' ? 'KNOTIAを開く' : 'Open KNOTIA'}</span>
-				<Icon name="arrow-up-right" size={14} />
-			</a>
 			<button
 				class="icon-btn menu-btn"
 				type="button"
@@ -139,10 +134,6 @@
 				</a>
 			</nav>
 			<div class="mobile-menu-actions">
-				<a class="btn btn-primary" href={APP_URL} target="_blank" rel="noopener noreferrer" onclick={() => (open = false)}>
-					{i18n.locale === 'ja' ? 'KNOTIAを開く' : 'Open KNOTIA'}
-					<Icon name="arrow-up-right" size={15} />
-				</a>
 				<a class="btn btn-ghost" href={GITHUB_URL} target="_blank" rel="noopener noreferrer" onclick={() => (open = false)}>
 					<Icon name="github" size={16} />
 					GitHub
@@ -337,7 +328,7 @@
 	}
 	.mobile-menu-actions {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: 1fr;
 		gap: 9px;
 		margin-top: 14px;
 		padding-top: 14px;

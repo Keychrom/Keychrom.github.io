@@ -4,7 +4,6 @@
 	import { releases, latestRelease, releaseDate } from '#lib/data/releases.ts';
 	import Icon from '#lib/components/Icon.svelte';
 
-	const APP_URL = 'https://knotia.studio-nosa.live';
 	const GITHUB_URL = 'https://github.com/Keychrom/KNOTIA';
 
 	const copy = $derived(
@@ -78,11 +77,7 @@
 		</h1>
 		<p class="lead">{copy.lead}</p>
 		<div class="hero-actions">
-			<a class="btn btn-primary btn-lg" href={`${APP_URL}/updates`} target="_blank" rel="noopener noreferrer">
-				{copy.appButton}
-				<Icon name="arrow-up-right" size={17} />
-			</a>
-			<a class="btn btn-ghost btn-lg" href={`${GITHUB_URL}/releases`} target="_blank" rel="noopener noreferrer">
+			<a class="btn btn-primary btn-lg" href={`${GITHUB_URL}/releases`} target="_blank" rel="noopener noreferrer">
 				<Icon name="github" size={17} />
 				{copy.githubButton}
 			</a>

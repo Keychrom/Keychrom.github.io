@@ -6,7 +6,6 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import Logo from '#lib/components/Logo.svelte';
 
-	const APP_URL = 'https://knotia.studio-nosa.live';
 	const GITHUB_URL = 'https://github.com/Keychrom/KNOTIA';
 
 	const copy = $derived(
@@ -67,7 +66,7 @@
 						{ label: 'ロードマップ', href: `${GITHUB_URL}/blob/main/docs/roadmap.md`, icon: 'compass' as const, note: 'これから実装する機能' }
 					],
 					ctaTitle: '結び目に参加する。',
-					ctaDesc: '動作中のインスタンスへアクセスするか、自分のサーバーを立ち上げてください。',
+					ctaDesc: '自分のサーバーで KNOTIA を立ち上げて、分散型ソーシャルネットワークの結び目を作りましょう。',
 					ctaApp: 'KNOTIAを開く',
 					ctaSelf: 'セルフホストする'
 				}
@@ -127,7 +126,7 @@
 						{ label: 'Roadmap', href: `${GITHUB_URL}/blob/main/docs/roadmap.md`, icon: 'compass' as const, note: 'What comes next' }
 					],
 					ctaTitle: 'Join the knot.',
-					ctaDesc: 'Visit the running instance or launch your own server.',
+					ctaDesc: 'Launch KNOTIA on your own server and tie the decentralized social web into one knot.',
 					ctaApp: 'Open KNOTIA',
 					ctaSelf: 'Self-host it'
 				}
@@ -150,11 +149,7 @@
 				</h1>
 				<p class="lead">{copy.lead}</p>
 				<div class="hero-actions">
-					<a class="btn btn-primary btn-lg" href={APP_URL} target="_blank" rel="noopener noreferrer">
-						{copy.open}
-						<Icon name="arrow-up-right" size={17} />
-					</a>
-					<a class="btn btn-ghost btn-lg" href={`${GITHUB_URL}/blob/main/docs/manifesto.md`} target="_blank" rel="noopener noreferrer">
+					<a class="btn btn-primary btn-lg" href={`${GITHUB_URL}/blob/main/docs/manifesto.md`} target="_blank" rel="noopener noreferrer">
 						<Icon name="book" size={17} />
 						{copy.manifesto}
 					</a>
@@ -294,11 +289,7 @@
 				<p>{copy.ctaDesc}</p>
 			</div>
 			<div class="cta-actions">
-				<a class="btn btn-primary btn-lg" href={APP_URL} target="_blank" rel="noopener noreferrer">
-					{copy.ctaApp}
-					<Icon name="arrow-up-right" size={17} />
-				</a>
-				<a class="btn btn-ghost btn-lg" href={resolve('/self-host')}>
+				<a class="btn btn-primary btn-lg" href={resolve('/self-host')}>
 					<Icon name="server" size={17} />
 					{copy.ctaSelf}
 				</a>
