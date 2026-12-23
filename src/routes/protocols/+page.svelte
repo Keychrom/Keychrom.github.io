@@ -35,7 +35,7 @@
 						{ label: 'ID リンク / 認証', values: ['full', 'full', 'full', 'full', 'full', 'full', 'none'] },
 						{ label: 'メディア', values: ['full', 'full', 'partial', 'none', 'full', 'full', 'full'] }
 					] as { label: string; values: Level[] }[],
-					compareNote: 'AT Protocol は Bluesky OAuth（DPoP + PKCE + PAR）でログインでき、Identity リンクと PDS セッション作成は自動です。投稿は 300 graphemes / 3000 bytes のテキストのみで、メディア・投票・引用は未対応です。Nostr のメディアはノート内の URL として扱います。RSS / Atom は読み取り専用で、公開投稿の Outbound フィード配信に対応します。',
+					compareNote: 'AT Protocol は Bluesky OAuth（DPoP + PKCE + PAR）でログインでき、Identity リンクと PDS セッション作成は自動です。投稿は 300 graphemes / 3000 bytes のテキストと最大4枚の画像（ALT・各2MBまで）、AT Protocol 投稿の引用に対応し、動画・音声・投票は未対応です。Nostr のメディアはノート内の URL として扱います。RSS / Atom は読み取り専用で、公開投稿の Outbound フィード配信に対応します。',
 					cardsTitle: '各プロトコルの対応内容',
 					cardsDesc: 'クリックで詳細へ。各カードの仕様リンクから一次情報を確認できます。',
 					specLink: '仕様を見る',
@@ -70,7 +70,7 @@
 						{ label: 'Identity link / auth', values: ['full', 'full', 'full', 'full', 'full', 'full', 'none'] },
 						{ label: 'Media', values: ['full', 'full', 'partial', 'none', 'full', 'full', 'full'] }
 					] as { label: string; values: Level[] }[],
-					compareNote: 'AT Protocol signs in with Bluesky OAuth (DPoP + PKCE + PAR) and auto-links the Identity and PDS session. Posts are text-only up to 300 graphemes / 3000 bytes; media, polls and quotes are not supported. Nostr media is handled as URLs inside notes. RSS / Atom is read-only for ingestion and supports outbound feeds for public posts.',
+					compareNote: 'AT Protocol signs in with Bluesky OAuth (DPoP + PKCE + PAR) and auto-links the Identity and PDS session. Posts support text up to 300 graphemes / 3000 bytes, up to 4 images (alt text, 2 MB each) and quotes of AT Protocol posts; video, audio and polls are not supported. Nostr media is handled as URLs inside notes. RSS / Atom is read-only for ingestion and supports outbound feeds for public posts.',
 					cardsTitle: 'What each protocol supports',
 					cardsDesc: 'Jump into details below. Each card links to the primary specification.',
 					specLink: 'Specification',

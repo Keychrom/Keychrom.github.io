@@ -75,7 +75,7 @@
 									title: 'マルチターゲット投稿',
 									desc: 'KNOTIA / ActivityPub / Nostr / AT Protocol / Concrnt / Matrix から投稿先を複数選択できます。',
 									points: [
-										'AT Protocol 300 graphemes / 3000 bytes、Nostr 32 KiB などの上限表示',
+										'AT Protocol 300 graphemes / 3000 bytes・画像最大4枚、Nostr 32 KiB などの上限表示',
 										'Markdown / MFM サブセットのプレビュー',
 										'下書きの自動保存と復元',
 										'投稿は失敗時のみ結果を表示'
@@ -340,7 +340,7 @@
 									title: 'Multi-target composer',
 									desc: 'Pick multiple destinations among KNOTIA, ActivityPub, Nostr, AT Protocol, Concrnt and Matrix.',
 									points: [
-										'Per-protocol limits such as AT 300 graphemes / 3000 bytes and Nostr 32 KiB',
+										'Per-protocol limits such as AT 300 graphemes / 3000 bytes + up to 4 images, and Nostr 32 KiB',
 										'Markdown / MFM subset preview',
 										'Auto-saved and restorable drafts',
 										'Post results appear only on failure'

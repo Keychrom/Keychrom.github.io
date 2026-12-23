@@ -95,16 +95,16 @@ export const protocols: Protocol[] = [
 		statusLabel: { ja: 'PDS 連携', en: 'PDS' },
 		tagline: { ja: 'Bluesky / Blacksky / Self-hosted PDS', en: 'Bluesky / Blacksky / Self-hosted PDS' },
 		description: {
-			ja: 'DID ドキュメントから解決した PDS に標準レコードを書き込みます。Bluesky では OAuth（DPoP + PKCE + PAR）でログインでき、Identity リンクと PDS セッション作成は自動。独自ドメインハンドルや自前 PDS にも対応します。',
-			en: 'Writes standard records to the PDS resolved from the account DID document. Bluesky signs in with OAuth (DPoP + PKCE + PAR), auto-linking the Identity and PDS session. Custom-domain handles and self-hosted PDS work too.'
+			ja: 'DID ドキュメントから解決した PDS に標準レコードを書き込みます。Bluesky では OAuth（DPoP + PKCE + PAR）でログインでき、Identity リンクと PDS セッション作成は自動。最大4枚の画像（ALT・2MBまで）と引用投稿にも対応し、独自ドメインハンドルや自前 PDS でも利用できます。',
+			en: 'Writes standard records to the PDS resolved from the account DID document. Bluesky signs in with OAuth (DPoP + PKCE + PAR), auto-linking the Identity and PDS session. Up to 4 images with alt text (2 MB each), quote embeds, custom-domain handles and self-hosted PDS are supported.'
 		},
 		capabilities: {
-			ja: ['Bluesky OAuth（DPoP + PKCE + PAR）', 'did:plc / did:web 解決', '独自ドメインハンドル', 'app.bsky.feed.post', '返信・引用・いいね・リポスト', 'フォロー / 削除', 'ユーザーごとの PDS セッション'],
-			en: ['Bluesky OAuth (DPoP + PKCE + PAR)', 'did:plc / did:web resolution', 'Custom-domain handles', 'app.bsky.feed.post', 'Replies, quotes, likes, reposts', 'Follows / deletes', 'Per-user PDS sessions']
+			ja: ['Bluesky OAuth（DPoP + PKCE + PAR）', 'did:plc / did:web 解決', '独自ドメインハンドル', 'app.bsky.feed.post', '画像最大4枚（ALT・2MB）', '引用（embed.record / recordWithMedia）', '返信・いいね・リポスト・フォロー / 削除'],
+			en: ['Bluesky OAuth (DPoP + PKCE + PAR)', 'did:plc / did:web resolution', 'Custom-domain handles', 'app.bsky.feed.post', 'Up to 4 images (alt, 2 MB)', 'Quotes (embed.record / recordWithMedia)', 'Replies, likes, reposts, follows / deletes']
 		},
 		limits: {
-			ja: ['テキストは 300 graphemes / 3000 bytes 上限です。', 'メディア・投票・引用は未対応です。', 'OAuth は HTTPS の公開インスタンス（または http://localhost）で利用でき、その他の HTTP 環境ではアプリパスワードにフォールバックします。', 'PDS セッションはサーバーメモリ内のみで、再起動後は再ログインが必要です。'],
-			en: ['Text is limited to 300 graphemes / 3000 bytes.', 'Media, polls and quotes are not supported.', 'OAuth works on HTTPS public instances (or http://localhost); other HTTP environments fall back to app passwords.', 'PDS sessions live only in server memory and require signing in again after restart.']
+			ja: ['テキストは 300 graphemes / 3000 bytes 上限です。', '画像は最大4枚（JPEG / PNG / WebP / GIF、各2MBまで・ALT対応）で、動画・音声・投票・外部リンクカードは未対応です。', '引用は AT Protocol 投稿（URI + CID）が対象です。KNOTIA ネイティブ投稿を引用しても AT Protocol 側に引用 embed は付きません。', 'OAuth は HTTPS の公開インスタンス（または http://localhost）で利用でき、その他の HTTP 環境ではアプリパスワードにフォールバックします。', 'OAuth セッションは既定でサーバー側に保存され再起動後も自動復元されます（管理設定で無効化可能）。アプリパスワードのセッションはメモリ内のみです。'],
+			en: ['Text is limited to 300 graphemes / 3000 bytes.', 'Up to 4 images (JPEG / PNG / WebP / GIF, 2 MB each, alt text). Video, audio, polls and external link cards are not supported.', 'Quotes embed AT Protocol posts (URI + CID); quoting a KNOTIA-native post does not create an AT Protocol quote embed.', 'OAuth works on HTTPS public instances (or http://localhost); other HTTP environments fall back to app passwords.', 'OAuth sessions are persisted server-side by default and restored after restarts (can be disabled in admin settings). App-password sessions stay in memory only.']
 		},
 		link: 'https://atproto.com/'
 	},
